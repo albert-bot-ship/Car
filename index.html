@@ -610,7 +610,7 @@
   <li class="m-only-li"><b>加入主畫面：</b>用 Safari 開啟後，點下方的分享鈕，選「加入主畫面」，之後會以全螢幕 App 樣式開啟；頂部與底部會依動態島與 Home 指示條自動留白。iPhone 是否採用內嵌圖示由系統決定，若沒有顯示，會改用頁面截圖當圖示。</li>
   <li><b>資料來源：</b>Toyota Taiwan 官網 RAV4 完整規配頁（toyota.com.tw/showroom/RAV4/fullsepc.aspx）、RAV4 介紹頁（toyota.com.tw/showroom/RAV4/#hybrid）與 RAV4 電子型錄 PDF（日本進口，2026 年 6 月）；Honda Taiwan 官網 2026 CR-V 頁（honda-taiwan.com.tw/2026CR-V/index.html）與 Honda CR-V 型錄 PDF（封底印製日期 2025.06），皆於 2026/09/20 讀取。價格為官網建議售價；ADVENTURE（133 萬）與 GR SPORT（139 萬）的價格另取自 Toyota 官網車款清單。</li>
   <li><b>ZR-V 資料來源：</b>Honda Taiwan ZR-V e:HEV 型錄 PDF（封底印製日期 2026.08）與型錄風格配件頁，是使用者提供的檔案，沒有另外讀取 Honda 官網 ZR-V 頁面。型錄沒有列售價，表內 119.9 萬為使用者另外提供的價格。ZR-V 車身比 CR-V、RAV4 小一級（軸距 2,655 mm），並列比較時請留意。</li>
-  <li><b>RAV4 精裝版、尊榮套件與加價購：</b>取自使用者提供的 RAV4 經銷價格表照片（右下角標示 CR.2026.07，表上註明「配備僅供參考，實際以車上配備為準」），共 26 項，只放在電腦版「完整對照表」最後三個分類；快速對照、手機版與圖表不顯示，圖表與稅金油錢試算仍用原車建議售價。CR-V、ZR-V 沒有這份資料，顯示「未列」。PHEV 欄在價格表上是黑色圓點，且沒有「車價＋精裝版」價格（表內寫「－」），只有「車價＋精裝＋尊榮」156 萬，照表原樣記錄，沒有另外判斷是標配或套件內容。JBL 重低音組在精裝版與尊榮套件各出現一次（GR SPORT 列在精裝版，其餘等級列在尊榮套件），表內分成兩列。實際成交價依經銷商優惠而定。</li>
+  <li><b>RAV4 精裝版、尊榮套件與加價購：</b>取自使用者提供的 RAV4 經銷價格表照片（右下角標示 CR.2026.07，表上註明「配備僅供參考，實際以車上配備為準」），共 26 項，放在電腦版「完整對照表」與手機版的最後三個分類；電腦版快速對照與圖表不顯示，圖表與稅金油錢試算仍用原車建議售價。CR-V、ZR-V 沒有這份資料，顯示「未列」。PHEV 欄在價格表上是黑色圓點，且沒有「車價＋精裝版」價格（表內寫「－」），只有「車價＋精裝＋尊榮」156 萬，照表原樣記錄，沒有另外判斷是標配或套件內容。JBL 重低音組在精裝版與尊榮套件各出現一次（GR SPORT 列在精裝版，其餘等級列在尊榮套件），表內分成兩列。實際成交價依經銷商優惠而定。</li>
   <li><b>未列：</b>表示該資料來源（官網頁面或型錄）沒有這一項，不代表車輛沒有此配備。</li>
   <li><b>差異標色：</b>依官網與型錄的文字逐項比對，不做語意判斷，同一功能在不同品牌的寫法不同時會被標為差異；未列的欄位不列入差異判斷。品牌不同名稱的對應功能（例如 BSM／BSI、RCTA／CTM、PVM／MVCS）已在項目名稱並列。</li>
   <li><b>油耗：</b>兩家官網都註明依歐盟 1999/100/EC 指令測試，年耗油量都以每年 15,000 公里計算；CR-V 頁面與 ZR-V 型錄另標示 NEDC；ZR-V 為 20.4 km/L、年耗油量 735 L。RAV4 PHEV 的 131.6 km/L 為官網與型錄標示值，沒有說明換算方式；純電里程 135 km 的測試依據，型錄兩處寫法不同（1999/100/EC 與 ECE R101），都註明 NEDC 行車型態。</li>
@@ -2158,7 +2158,6 @@ function swatchesHTML(str){
     }
     var total=0,diffs=0,cards='',chips='';
     DATA.forEach(function(cat,ci){
-      if(cat.full) return;                       /* 套件類別不在手機版顯示 */
       var rows=cat.rows.filter(S.filter).map(function(r){return {r:r,a:analyze(cols.map(function(c){return c.get(r);}))};});
       if(!rows.length) return;
       var d=rows.filter(function(x){return x.a.diff;}).length;
